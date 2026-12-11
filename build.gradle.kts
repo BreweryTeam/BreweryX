@@ -39,9 +39,9 @@ plugins {
 }
 
 group = "com.dre.brewery"
-version = "3.7.1"
+version = "3.7.2"
 
-val langVersion: Int = 21
+val langVersion: Int = 25
 val runTaskJavaVersion: Int = 25
 val encoding: String = "UTF-8"
 
@@ -66,7 +66,7 @@ repositories {
 
 dependencies {
     // Spigot
-    compileOnly("org.spigotmc:spigot-api:1.21.11-R0.1-SNAPSHOT") {
+    compileOnly("org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT") {
         exclude("com.google.code.gson", "gson") // Implemented manually
     }
     // Paper Lib, performance improvements on Paper-based servers and async teleporting on Folia
@@ -87,12 +87,13 @@ dependencies {
     implementation("org.mongodb:mongodb-driver-sync:5.3.0-beta0")
     compileOnly("org.apache.logging.log4j:log4j-core:2.23.1")
     // Lombok
-    compileOnly("org.projectlombok:lombok:1.18.30")
-    annotationProcessor("org.projectlombok:lombok:1.18.30")
+    compileOnly("org.projectlombok:lombok:1.18.40")
+    annotationProcessor("org.projectlombok:lombok:1.18.40")
     // Okaeri configuration
     implementation("eu.okaeri:okaeri-configs-yaml-snakeyaml:5.0.5") {
         exclude("org.yaml", "snakeyaml")
     }
+
     constraints {
         implementation("org.yaml:snakeyaml") {
             version {
@@ -190,7 +191,7 @@ tasks {
     }
 
     runServer {
-        minecraftVersion("26.2")
+        minecraftVersion("26.3")
     }
 
     register("publishToDiscord") {
@@ -270,7 +271,7 @@ modrinth {
         "1.20.6", "1.21", "1.21.1", "1.21.2",
         "1.21.3", "1.21.4", "1.21.5", "1.21.6",
         "1.21.7", "1.21.8", "1.21.9", "1.21.10",
-        "1.21.11", "26.1.2", "26.2"
+        "1.21.11", "26.1.2", "26.2", "26.3"
     )
     changelog.set(readChangeLog())
 }
@@ -288,7 +289,7 @@ hangarPublish {
                 // TODO: Ask in paper discord
                 //url.set("https://modrinth.com/plugin/breweryx/versions")
                 jar.set(tasks.shadowJar.flatMap { it.archiveFile })
-                platformVersions.set(listOf("1.20.x", "1.21.x", "26.1.2", "26.2"))
+                platformVersions.set(listOf("1.20.x", "1.21.x", "26.1.2", "26.2", "26.3"))
             }
         }
     }
